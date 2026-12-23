@@ -35,7 +35,7 @@ button:disabled{opacity:.6}
 <body>
 <main id="setup" hidden>
 <h1>Hyrox Runs</h1>
-<div id="tip" hidden><img id="ic" src="apple-touch-icon.png" alt="App icon" width="96" height="96"><p><b>Add this to your home screen first.</b></p><ol><li>Tap Share, then <b>Add to Home Screen</b>.</li><li>Leave <b>Open as Web App</b> on and tap <b>Add</b>.</li><li>Open Hyrox Runs from your home screen. You'll enter your key there.</li></ol></div>
+<div id="tip" hidden><img id="ic" src="apple-touch-icon.png" alt="App icon" width="96" height="96"><p><b>Add this to your home screen first.</b></p><ol><li>Tap Share, then <b>Add to Home Screen</b>.</li><li>Leave <b>Open as Web App</b> on and tap <b>Add</b>.</li><li>Open Hyrox Runs from your home screen. You'll enter your key there.</li></ol><button type="button" id="have">It's already on my home screen</button></div>
 <form id="f" hidden>
 <ol><li><a id="mk" target="_blank" rel="noopener">Make your key on GitHub</a>. Under Repository access, choose <b>Only select repositories</b>, then <b>Hyrox-log</b>. Then tap <b>Generate token</b> and copy it.</li><li>Come back here and paste it.</li></ol>
 <label for="k">Your key</label>
@@ -66,6 +66,7 @@ const setup=m=>{
   const app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,ios=/iPhone|iPad/.test(navigator.userAgent);
   $('#tip').hidden=!(ios&&!app);$('#f').hidden=ios&&!app;
   $('#mk').href='https://github.com/settings/personal-access-tokens/new?name=Hyrox+Runs+phone&description=Lets+the+Hyrox+Runs+app+save+to+Hyrox-log&target_name='+owner+'&expires_in=365&contents=write';
+  $('#have').onclick=()=>{$('#tip').hidden=true;$('#f').hidden=false};
   $('#f').onsubmit=async e=>{e.preventDefault();const b=$('#f button'),key=$('#k').value.trim();if(!key)return;b.disabled=true;$('#msg').textContent='Opening…';
     try{const h=await load(key);put(K,key);put(A,h);run(h,key)}catch(x){b.disabled=false;$('#msg').textContent=why(x.code)}};
 };

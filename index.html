@@ -6,12 +6,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' https://asthesecondnight.github.io data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<title>Hyrox Runs</title>
+<title>Hyrox Program</title>
 <link rel="apple-touch-icon" sizes="180x180" href="https://asthesecondnight.github.io/Hyrox/apple-touch-icon.png">
 <link rel="apple-touch-icon-precomposed" sizes="180x180" href="https://asthesecondnight.github.io/Hyrox/apple-touch-icon-precomposed.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Hyrox Runs">
+<meta name="apple-mobile-web-app-title" content="Hyrox Program">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
@@ -34,8 +34,8 @@ button:disabled{opacity:.6}
 </head>
 <body>
 <main id="setup" hidden>
-<h1>Hyrox Runs</h1>
-<div id="tip" hidden><img id="ic" src="apple-touch-icon.png" alt="App icon" width="96" height="96"><p><b>Add this to your home screen first.</b></p><ol><li>Tap Share, then <b>Add to Home Screen</b>.</li><li>Leave <b>Open as Web App</b> on and tap <b>Add</b>.</li><li>Open Hyrox Runs from your home screen. You'll enter your key there.</li></ol><button type="button" id="have">It's already on my home screen</button></div>
+<h1>Hyrox Program</h1>
+<div id="tip" hidden><img id="ic" src="apple-touch-icon.png" alt="App icon" width="96" height="96"><p><b>Add this to your home screen first.</b></p><ol><li>Tap Share, then <b>Add to Home Screen</b>.</li><li>Leave <b>Open as Web App</b> on and tap <b>Add</b>.</li><li>Open Hyrox Program from your home screen. You'll enter your key there.</li></ol><button type="button" id="have">It's already on my home screen</button></div>
 <form id="f" hidden>
 <ol><li><a id="mk" target="_blank" rel="noopener">Make your key on GitHub</a>. Under Repository access, choose <b>Only select repositories</b>, then <b>Hyrox-log</b>. Then tap <b>Generate token</b> and copy it.</li><li>Come back here and paste it.</li></ol>
 <label for="k">Your key</label>
@@ -65,7 +65,7 @@ const setup=m=>{
   $('#setup').hidden=false;$('#msg').textContent=m||'';
   const app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,ios=/iPhone|iPad/.test(navigator.userAgent);
   $('#tip').hidden=!(ios&&!app);$('#f').hidden=ios&&!app;
-  $('#mk').href='https://github.com/settings/personal-access-tokens/new?name=Hyrox+Runs+phone&description=Lets+the+Hyrox+Runs+app+save+to+Hyrox-log&target_name='+owner+'&expires_in=365&contents=write';
+  $('#mk').href='https://github.com/settings/personal-access-tokens/new?name=Hyrox+Program+phone&description=Lets+the+Hyrox+Program+app+save+to+Hyrox-log&target_name='+owner+'&expires_in=365&contents=write';
   $('#have').onclick=()=>{$('#tip').hidden=true;$('#f').hidden=false};
   $('#f').onsubmit=async e=>{e.preventDefault();const b=$('#f button'),key=$('#k').value.trim();if(!key)return;b.disabled=true;$('#msg').textContent='Opening…';
     try{const h=await load(key);put(K,key);put(A,h);run(h,key)}catch(x){b.disabled=false;$('#msg').textContent=why(x.code)}};
